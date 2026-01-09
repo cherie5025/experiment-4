@@ -1,0 +1,51 @@
+exp4/
+├─ app.py                     # Streamlit 前端（只做展示）
+├─ config.py                  # 全局配置（路径 / 模型 / 参数）
+├─ requirements.txt
+├─ .env                       # API Key 等敏感信息
+│
+├─ data/                      # 所有“数据”都在这里
+│   ├─ raw_txt/               # 原始中医学术 txt
+│   ├─ cleaned_txt/           # 预处理后的文本
+│   ├─ json/                  # 结构化文档（未切分）
+│   └─ chunks/                # 切分后的 chunk（可选缓存）
+│
+├─ preprocessing/             # 【① 文档过滤 & 预处理】
+│   ├─ __init__.py
+│   ├─ text_cleaner.py        # 清洗、去噪、统一格式
+│   └─ txt_to_json.py         # txt → json（保留结构）
+│
+├─ chunking/                  # 【② 文档切分】
+│   ├─ __init__.py
+│   └─ tcm_chunker.py         # 中医语义友好的分块策略
+│
+├─ embedding/                 # 向量化（不负责切分）
+│   ├─ __init__.py
+│   └─ embedder.py            # mpnet / bge 等
+│
+├─ vectorstore/               # 向量数据库
+│   ├─ __init__.py
+│   └─ qdrant_adapter.py
+│
+├─ rerank/                    # 【③ Re-ranking】
+│   ├─ __init__.py
+│   └─ reranker.py
+│
+├─ llm/                       # 所有 LLM / API 调用
+│   ├─ __init__.py
+│   └─ api_client.py          # 千问 API 唯一入口
+│
+├─ rag/                       # RAG 核心逻辑
+│   ├─ __init__.py
+│   ├─ rag_core.py            # 单轮 RAG
+│
+│
+├
+│
+├─ utils/
+│   └─ logger.py
+│
+└─ scripts/                   # 一次性数据库构建脚本
+    └─ build_vectorstore.py
+
+
